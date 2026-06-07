@@ -1,0 +1,306 @@
+/* Genel */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+
+body {
+    background: linear-gradient(to right, #ffecd2, #fcb69f);
+    color: #333;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background-color: rgba(255,255,255,0.95);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+header .logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: #ff6b6b;
+}
+
+header nav a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+header nav a:hover {
+    color: #ff6b6b;
+}
+
+/* Banner */
+.banner {
+    text-align: center;
+    padding: 120px 20px;
+    background-image: url('https://via.placeholder.com/1200x400?text=Etkinlik+Banner');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+}
+
+.banner .btn-primary {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 25px;
+    background-color: #ff6b6b;
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.banner .btn-primary:hover {
+    background-color: #ff4757;
+    transform: scale(1.05);
+}
+
+/* Popüler Etkinlikler */
+.populer {
+    padding: 50px;
+}
+
+.populer h2 {
+    color: #ff6b6b;
+    margin-bottom: 30px;
+}
+
+.populer h3 {
+    color: #333;
+    margin: 20px 0 10px 0;
+}
+
+/* Kartlar */
+/* Bu kısım dış kutuyu (kapsayıcıyı) düzenler */
+.kartlar {
+    display: flex;
+    flex-wrap: wrap; /* Sığmayan kartı alt satıra atar, sıkışmayı önler */
+    justify-content: center; /* Kartları ortalar */
+    gap: 20px; /* Kartların arasına boşluk bırakır */
+}
+
+/* Bu kısım her bir kartın genişliğini sabitler */
+.kart {
+    width: 300px; /* Kartın genişliğini sabit tutar, daralmasını engeller */
+    flex-shrink: 0; /* Kartın ezilmesini önler */
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.kart:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.kart img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.kart h4 {
+    padding: 10px 15px;
+    font-size: 20px;
+    color: #333;
+}
+
+.kart p {
+    padding: 0 15px 10px 15px;
+    font-size: 14px;
+    color: #666;
+}
+
+/* Butonlar */
+.btn-bilet, .btn-detay {
+    display: block;
+    margin: 10px 15px 15px 15px;
+    padding: 10px;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.btn-bilet {
+    background-color: #1dd1a1;
+    color: white;
+}
+
+.btn-bilet:hover {
+    background-color: #10ac84;
+    transform: scale(1.05);
+}
+
+.btn-detay {
+    background-color: #54a0ff;
+    color: white;
+}
+
+.btn-detay:hover {
+    background-color: #2e86de;
+    transform: scale(1.05);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: rgba(255,255,255,0.95);
+    box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .kart {
+        width: calc(50% - 20px);
+    }
+}
+
+@media (max-width: 600px) {
+    .kart {
+        width: 100%;
+    }
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    header nav {
+        margin-top: 10px;
+    }
+}
+/* Kategoriler Sayfası Modern Kart Yapısı */
+.kategoriler {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px 0;
+}
+
+.kategori {
+    background-color: rgba(255, 255, 255, 0.85); /* Sayfa tonuna uygun şeffaf beyaz */
+    padding: 15px 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-weight: 500;
+    min-width: 150px; /* Kutuların çok küçülmemesi için */
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+.kategori:hover {
+    background-color: #ffffff;
+    transform: translateY(-5px); /* Yukarı doğru hafif zıplama efekti */
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+    color: #ff4d4d; /* Mouse gelince yazının rengi değişir */
+}
+/* --- İletişim Sayfası Yeni Tasarım --- */
+.iletisim {
+    padding: 60px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.iletisim-kutu {
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 500px;
+}
+
+.form-grup {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-grup label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #333;
+}
+
+.form-grup input, .form-grup textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.gonder-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: #ff6b6b;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.gonder-btn:hover {
+    background-color: #ee5253;
+    transform: translateY(-2px);
+}
+/* Hakkımızda Sayfası Yeni Tasarım */
+.hakkimizda-sayfasi {
+    padding: 60px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.hakkimizda-konteynir {
+    max-width: 800px; /* Sayfanın çok yayılmasını engeller */
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+.hakkimizda-icerik {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.hakkimizda-icerik:last-child {
+    border-bottom: none; /* En alttaki çizgi görünmesin */
+}
+
+.hakkimizda-icerik h3 {
+    color: #ff6b6b; /* Başlıkların rengi */
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.hakkimizda-icerik p {
+    color: #555;
+    line-height: 1.6; /* Satır aralığını açar, okumayı kolaylaştırır */
+    font-size: 16px;
+}
